@@ -28,8 +28,17 @@ void readPunctuationFile() {
 
 	file.close();
 
+	float punctuationsSum = startingNumber;
+	for (short i = startingNumber; i < punctuationData.size(); i++) { //We sum all our numbers on our .txt
+		punctuationsSum += punctuationData[i];
+	}
+
+	punctuationsSum = average(punctuationsSum, punctuationData.size());
+	std::cout << "The population average is: " << punctuationsSum << "\n" << std::endl;
+
 	std::random_device rd; //Obtain a random seed from the hardware
 	std::mt19937 g(rd()); //Initialize the random number engine with the seed
+	float experimentalAverage = startingNumber;
 
 	for (short i = startingNumber; i < numberOfIterations; i++) {
 		std::shuffle(punctuationData.begin(), punctuationData.end(), g); //We shuffle de data inside punctuationData and later will select the first 30 numbers.
@@ -39,6 +48,12 @@ void readPunctuationFile() {
 			sampleSum += punctuationData[j];
 		}
 
-		std::cout << average(sampleSum, sampleSize) << std::endl;
+		//We will use this later to calculate the experimental average, that's why I don't put it below, it will change the actual iteration value.
+		experimentalAverage += average(sampleSum, sampleSize);
+		std::cout << "Iteration " << i + 1 << " " << average(sampleSum, sampleSize) << std::endl;
 	}
+
+	experimentalAverage = average(experimentalAverage, numberOfIterations);
+	std::cout << "\nExperimental Average: " << experimentalAverage << std::endl;
+	std::cout << "\nEl error es de " << punctuationsSum - experimentalAverage << "." << std::endl;
 }
